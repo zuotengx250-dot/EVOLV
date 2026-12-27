@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101510">
+<title>EVOLV | AI Personal Trainer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101510;color:#f4f7f2;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+header{padding:28px 22px;border-bottom:1px solid #29352a}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:#a5ed65}
+.sub{font-size:10px;letter-spacing:3px;color:#8b9987}
+main{padding:24px 20px;max-width:650px;margin:auto}
+h1{font-size:27px;margin-bottom:8px}
+p{color:#aab5a5;line-height:1.6}
+.panel{background:#1a241a;border:1px solid #344334;border-radius:16px;padding:20px;margin:20px 0}
+.tag{color:#a5ed65;font-size:12px;letter-spacing:2px}
+button{background:#a5ed65;color:#152011;border:0;padding:15px;border-radius:10px;font-weight:800;width:100%;font-size:15px;margin-top:12px}
+input,select{width:100%;padding:14px;background:#101510;color:white;border:1px solid #506050;border-radius:9px;margin:8px 0 16px;font-size:16px}
+label{font-size:13px;color:#c5d0c0}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid #344334;padding:13px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EVOLV</div>
+<div class="sub">AI PERSONAL TRAINER</div>
+</header>
+<main>
+<div class="tag">YOUR EVOLUTION STARTS HERE</div>
+<h1>今日から、理想の身体へ。</h1>
+<p>あなたの身体・目標・コンディションに合わせたトレーニングを。</p>
+
+<div class="panel">
+<div class="tag">01 / PROFILE</div>
+<h2>あなたについて</h2>
+<label>現在の体重（kg）</label>
+<input id="weight" type="number" placeholder="例：75">
+<label>身長（cm）</label>
+<input id="height" type="number" placeholder="例：173">
+<label>目標</label>
+<select id="goal">
+<option>筋肉を増やす</option>
+<option>脂肪を減らす</option>
+<option>筋肉を増やして脂肪を減らす</option>
+<option>健康維持・体力向上</option>
+</select>
+<button onclick="saveProfile()">プロフィールを保存</button>
+</div>
+
+<div class="panel">
+<div class="tag">02 / TODAY</div>
+<h2>今日のトレーニング</h2>
+<p>あなたの今日のトレーニングを始めよう。</p>
+<label>今日鍛えたい部位</label>
+<select id="part">
+<option>胸</option><option>背中</option><option>脚</option>
+<option>肩</option><option>腕</option><option>腹筋</option>
+<option>全身</option>
+</select>
+<button onclick="makeWorkout()">メニューを作成</button>
+<div id="result"></div>
+</div>
+
+<div class="panel">
+<div class="tag">03 / PROGRESS</div>
+<h2>あなたの成長</h2>
+<div class="stat"><span>体重</span><strong id="savedWeight">未登録</strong></div>
+<div class="stat"><span>目標</span><strong id="savedGoal">未登録</strong></div>
+</div>
+</main>
+<script>
+function saveProfile(){
+const w=document.getElementById('weight').value;
+const h=document.getElementById('height').value;
+const g=document.getElementById('goal').value;
+if(!w||!h){alert('体重と身長を入力してください');return}
+localStorage.setItem('evolvProfile',JSON.stringify({w,h,g}));
+document.getElementById('savedWeight').textContent=w+' kg';
+document.getElementById('savedGoal').textContent=g;
+alert('プロフィールを保存しました！');
+}
+function makeWorkout(){
+const p=document.getElementById('part').value;
+const menus={
+'胸':['チェストプレス 3セット×10回','インクラインプレス 3セット×10回','ペックフライ 3セット×12回'],
+'背中':['ラットプルダウン 3セット×10回','シーテッドロー 3セット×10回','ワンハンドロー 3セット×12回'],
+'脚':['スクワット 3セット×10回','レッグプレス 3セット×12回','レッグカール 3セット×12回'],
+'肩':['ショルダープレス 3セット×10回','サイドレイズ 3セット×12回','リアレイズ 3セット×12回'],
+'腕':['アームカール 3セット×12回','プレスダウン 3セット×12回','ハンマーカール 3セット×12回'],
+'腹筋':['クランチ 3セット×15回','レッグレイズ 3セット×12回','プランク 3セット×30秒'],
+'全身':['スクワット 3セット×10回','チェストプレス 3セット×10回','ラットプルダウン 3セット×10回']
+};
+document.getElementById('result').innerHTML='<h3>本日のメニュー</h3>'+menus[p].map(x=>'<div class="stat">'+x+'</div>').join('');
+}
+const profile=JSON.parse(localStorage.getItem('evolvProfile')||'null');
+if(profile){
+document.getElementById('weight').value=profile.w;
+document.getElementById('height').value=profile.h;
+document.getElementById('goal').value=profile.g;
+document.getElementById('savedWeight').textContent=profile.w+' kg';
+document.getElementById('savedGoal').textContent=profile.g;
+}
+</script>
+</body>
+</html>
